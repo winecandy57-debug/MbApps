@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SalesSmartApp.Pages.Sales.SalesOrder"
+    Title="Sales Order"
+    BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- PARTY HEADER CARD -->
+
+        <Frame Grid.Row="0"
+               Padding="12"
+               Margin="10,10,10,0"
+               CornerRadius="12"
+               BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}"
+               HasShadow="True">
+
+            <VerticalStackLayout Spacing="6">
+
+                <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="26" RowSpacing="4" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}">
+                    <!-- Party Code -->
+                    <Label Text="{Binding PartyCd}" FontAttributes="Bold"/>
+
+                    <!-- PartyName + Location -->
+                    <Label Grid.Column="1" FontAttributes="Bold">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding PartyName}" FontAttributes="Bold"/>
+                                <Span Text=" (" />
+                                <Span Text="{Binding Location}" FontAttributes="Bold"/>
+                                <Span Text=")" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+
+                    <!-- Outstanding -->
+                    <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Outstanding, StringFormat='₹ {0:N0}'}" FontAttributes="Bold" TextColor="Red"/>
+                    <!-- Selected Product -->
+                    <Label Grid.Row="1" Grid.Column="2" Text="{Binding SelectedProductName}" FontAttributes="Bold" TextColor="Blue"/>  
+                    
+
+                </Grid>
+
+
+            </VerticalStackLayout>
+
+        </Frame>
+        <!-- ORDER DETAILS LABEL -->
+
+        <Label
+    Text="Order Details"
+    FontAttributes="Bold"
+    FontSize="18">
+
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer
+            Command="{Binding ToggleOrderDetailsCommand}" />
+            </Label.GestureRecognizers>
+
+        </Label>
+
+
+        <!-- ORDER DETAILS CONTENT -->
+
+        <Border
+            Padding="15"
+            Stroke="#E5E5E5"
+            StrokeShape="RoundRectangle 12"
+            IsVisible="{Binding ShowOrderDetails}">
+
+            <VerticalStackLayout Spacing="15">
+
+                <!-- MESSAGE -->
+
+                <Label Text="Message" FontAttributes="Bold"/>
+
+                <Entry
+            Placeholder="Enter message"
+            Text="{Binding OrderMessage}" />
+
+                <!-- CHECKBOX OPTIONS -->
+
+                <HorizontalStackLayout Spacing="20">
+
+                    <HorizontalStackLayout>
+                        <CheckBox IsChecked="{Binding IsCD}" />
+                        <Label Text="CD" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <CheckBox IsChecked="{Binding IsCheque}" />
+                        <Label Text="Cheque" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <CheckBox IsChecked="{Binding IsUrgent}" />
+                        <Label Text="Urgent" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <CheckBox IsChecked="{Binding IsScheme}" />
+                        <Label Text="Scheme" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- MAIN CONTENT -->
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout Padding="20" Spacing="18">
+
+                <!-- BASIC -->
+
+                <Border
+                    Padding="18"
+                    Stroke="#E5E5E5"
+                    StrokeShape="RoundRectangle 14"
+                    BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}"
+                    IsVisible="{Binding ShowBasic}">
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <Label
+                            Text="Basic Information"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light=#000000, Dark=#ffffff}"/>
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label Text="Licence"
+                                   FontAttributes="Bold"
+                                   FontSize="13"
+                                   TextColor="{AppThemeBinding Light=#000000, Dark=#ffffff}"/>
+
+                            <Label Text="{Binding SelectedLicense}"
+                                   FontSize="15"/>
+
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <!-- ORDER TYPE -->
+                            <HorizontalStackLayout Spacing="20">
+
+                                <RadioButton Content="Visit" GroupName="OrderType" IsChecked="{Binding IsVisit}" />
+
+                                <RadioButton Content="Party" GroupName="OrderType" IsChecked="{Binding IsParty}" />
+
+                                <RadioButton Content="Telephonic" GroupName="OrderType" IsChecked="{Binding IsTeliPhonic}" />
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="20">
+
+                                <RadioButton Content="Salesman" GroupName="OrderType" IsChecked="{Binding IsSalesman}" />
+
+                                <RadioButton Content="Supervisor" GroupName="OrderType" IsChecked="{Binding IsSupervisor}" />
+
+                                <RadioButton Content="CompSm" GroupName="OrderType" IsChecked="{Binding IsCompSm}" />
+
+                            </HorizontalStackLayout>
+
+
+                            <!-- VISIT -->
+                            <VerticalStackLayout IsVisible="{Binding IsVisit}" Spacing="6">
+
+                                <Label Text="Visit Person" FontAttributes="Bold" FontSize="13" TextColor="{AppThemeBinding Light=#000000, Dark=#ffffff}"/>
+
+                                <Entry Placeholder="Select or Enter Person Name" Text="{Binding VisitPerson}" />
+
+                            </VerticalStackLayout>
+
+
+                            <!-- PARTY -->
+                            <VerticalStackLayout IsVisible="{Binding IsParty}" Spacing="6">
+
+                                <Label Text="Party Person Name" FontAttributes="Bold" FontSize="13" TextColor="#666"/>
+
+                                <Entry Placeholder="Select or Enter Party Name" Text="{Binding PartyPerson}" />
+
+                                <Label Text="Party Phone Number"  FontAttributes="Bold" FontSize="13" TextColor="#666"/>
+
+                                <Entry Placeholder="Enter Phone" Keyboard="Telephone" Text="{Binding PartyPhone}" />
+
+                            </VerticalStackLayout>
+
+
+                            <!-- SALESMAN -->
+                            <VerticalStackLayout IsVisible="{Binding IsSalesman}" Spacing="6">
+
+                                <Label Text="Salesman" FontAttributes="Bold" FontSize="13" TextColor="#666"/>
+
+                                <Entry Placeholder="Select or Enter Salesman Name" Text="{Binding SalesmanName}" IsEnabled="False"/>
+
+                            </VerticalStackLayout>
+
+
+                            <!-- SUPERVISOR -->
+                            <VerticalStackLayout IsVisible="{Binding IsSupervisor}" Spacing="6">
+
+                                <Label Text="Supervisor" FontAttributes="Bold" FontSize="13" TextColor="#666"/>
+
+                                <Entry Placeholder="Select or Enter Supervisor Name" Text="{Binding Supervisor}" IsEnabled="False"/>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsCompSm}" Spacing="6">
+
+                                <Label Text="Company Salesman" FontAttributes="Bold" FontSize="13" TextColor="#666"/>
+
+                                <Entry Placeholder="Select or Enter CompanySalesman Name" Text="{Binding CompSm}" IsEnabled="False"/>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout IsVisible="{Binding IsTeliPhonic}" Spacing="6">
+
+                                <Label Text="Party ContactPerson" FontAttributes="Bold" FontSize="13" TextColor="#666"/>
+
+                                <Entry Placeholder="Select or Enter Party TeliPerson Name" Text="{Binding TeliphonePerson}" IsEnabled="False"/>
+
+                            </VerticalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- COMMON SECTION -->
+
+                <Border
+                       Padding="18"
+                       Stroke="#E5E5E5"
+                       StrokeShape="RoundRectangle 14" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}"
+                       IsVisible="{Binding ShowSelection}">
+
+                    <VerticalStackLayout Spacing="15" >
+
+                        <Label
+                              Text="{Binding SectionTitle}"
+                              FontSize="18"
+                              FontAttributes="Bold"
+                              TextColor="{AppThemeBinding Light=#000000, Dark=#ffffff}"/>
+
+                        <CollectionView
+                                       ItemsSource="{Binding SectionItems}"
+                                       SelectionMode="None" >
+
+                            <CollectionView.ItemsLayout>
+
+                                <GridItemsLayout
+                                       Orientation="Vertical"
+                                       Span="2"
+                                       HorizontalItemSpacing="12"
+                                       VerticalItemSpacing="12"/>
+
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <Border
+                                          Padding="12"
+                                          Stroke="#E3E3E3"
+                                          StrokeShape="RoundRectangle 12"
+                                          BackgroundColor="{Binding BackgroundColor}">
+
+                                        <Border.GestureRecognizers>
+
+                                            <TapGestureRecognizer
+                                              Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                              Path=BindingContext.SelectionCommand}"
+                                              CommandParameter="{Binding .}" />
+
+                                        </Border.GestureRecognizers>
+
+                                        <VerticalStackLayout Spacing="4" BackgroundColor="{Binding BackgroundColor}">
+
+                                            <Label
+                                              Text="{Binding Name}"
+                                              FontSize="15"
+                                              FontAttributes="Bold"
+                                              TextColor="{Binding TextColor}" 
+                                              HorizontalOptions="Center"/>
+
+                                            <Label
+                                             Text="{Binding Os, StringFormat='OS          : {0}'}"
+                                             FontSize="12"
+                                                TextColor="{Binding TextColor}"
+                                             HorizontalOptions="Start"/>
+
+                                            <Label
+                                             Text="{Binding TotSel, StringFormat='Sel          : {0}'}"
+                                             FontSize="12" 
+                                             HorizontalOptions="Start"
+                                                TextColor="{Binding TextColor}"/>
+
+                                            <Label
+                                             Text="{Binding LastPur, StringFormat='LastPur  : {0:dd-MMM-yyyy}'}"
+                                             FontSize="12"
+                                             HorizontalOptions="Start"
+                                               TextColor="{Binding TextColor}"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                </DataTemplate>
+
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- TYPE SECTION -->
+
+                <Border
+                     Padding="18"
+                     Stroke="#E5E5E5"
+                     StrokeShape="RoundRectangle 14"
+                     BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}"
+                     IsVisible="{Binding ShowType}">
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label
+                            Text="Select Type"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{AppThemeBinding Light=#000000, Dark=#ffffff}"/>
+
+                        <CollectionView
+                               ItemsSource="{Binding Types}"
+                               SelectionMode="None">
+
+                            <CollectionView.ItemsLayout>
+
+                                <GridItemsLayout
+                                         Orientation="Vertical"
+                                         Span="2"
+                                         HorizontalItemSpacing="12"
+                                         VerticalItemSpacing="12"/>
+
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.ItemTemplate>
+
+                                <DataTemplate>
+
+                                    <Border
+                                         Padding="12"
+                                         Stroke="#E3E3E3"
+                                         StrokeShape="RoundRectangle 12"
+                                         BackgroundColor="{Binding BackgroundColor}">
+
+                                        <Border.GestureRecognizers>
+
+                                            <TapGestureRecognizer
+                                                       Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                       Path=BindingContext.SelectionCommand}"
+                                                       CommandParameter="{Binding .}" />
+
+                                        </Border.GestureRecognizers>
+
+                                        <VerticalStackLayout Spacing="4" BackgroundColor="{Binding BackgroundColor}">
+
+                                            <Label
+                                               Text="{Binding Name}"
+                                               FontSize="15"
+                                               FontAttributes="Bold"
+                                               TextColor="{Binding TextColor}"
+                                               HorizontalOptions="Center"/>
+
+                                            <Label
+                                               Text="{Binding Os, StringFormat='OS : {0}'}"
+                                               FontSize="12"
+                                               TextColor="{Binding TextColor}" />
+
+                                            <Label
+                                               Text="{Binding TotSel, StringFormat='Sel : {0}'}"
+                                               FontSize="12"
+                                               TextColor="{Binding TextColor}" />
+
+                                            <Label
+                                               Text="{Binding LastPur, StringFormat='LastPur : {0:dd-MMM-yyyy}'}"
+                                               FontSize="12"
+                                               TextColor="{Binding TextColor}" />
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                </DataTemplate>
+
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- CATEGORY -->
+
+                <Border Padding="18" Stroke="#E5E5E5" StrokeShape="RoundRectangle 14" 
+                        BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}" IsVisible="{Binding ShowCategory}">
+
+                    <ScrollView Orientation="Horizontal">
+
+                        <VerticalStackLayout>
+
+                            <!-- HEADER -->
+
+                            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Headers}" 
+                                                   BackgroundColor="#EEEEEE" Padding="5">
+
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate>
+
+                                        <Label Text="{Binding .}" FontAttributes="Bold" WidthRequest="120"/>
+
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+
+                            </HorizontalStackLayout>
+
+
+                            <!-- ROWS -->
+
+                            <CollectionView ItemsSource="{Binding Rows}">
+
+                                <CollectionView.ItemTemplate>
+
+                                    <DataTemplate>
+
+                                        <HorizontalStackLayout BindableLayout.ItemsSource="{Binding .}" Padding="5">
+
+                                            <BindableLayout.ItemTemplate>
+
+                                                <DataTemplate>
+
+                                                    <Label Text="{Binding .}" WidthRequest="120"/>
+
+                                                </DataTemplate>
+
+                                            </BindableLayout.ItemTemplate>
+
+                                        </HorizontalStackLayout>
+
+                                    </DataTemplate>
+
+                                </CollectionView.ItemTemplate>
+
+                            </CollectionView>
+
+                        </VerticalStackLayout>
+
+                    </ScrollView>
+                </Border>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+
+        <!-- FOOTER -->
+
+        <Border
+             Grid.Row="2"
+             Padding="16"
+             BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}"
+             StrokeThickness="0">
+
+            <Grid ColumnDefinitions="*" ColumnSpacing="14">
+
+                <!--<Button
+                  Text="Previous"
+                  Command="{Binding PrevCommand}"
+                  CornerRadius="12"
+                  HeightRequest="48"
+                  BackgroundColor="#EFEFEF"
+                  TextColor="#333"
+                  FontAttributes="Bold"
+                  IsVisible="{Binding ShowPrevButton}" />-->
+
+                <Button
+                    Grid.Column="1"
+                    Text="Next"
+                    Command="{Binding NextCommand}"
+                    CornerRadius="12"
+                    HeightRequest="48"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    IsVisible="{Binding ShowBasic}" />
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</ContentPage>

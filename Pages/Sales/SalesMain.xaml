@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SalesSmartApp.Pages.Sales.SalesMain"
+    Title="Sales">
+
+    <Grid Padding="10" RowDefinitions="Auto,*" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}">
+
+        <!-- Header -->
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}">
+
+            <!-- Beat -->
+            <Label Text="Beat"
+                   Grid.Column="0"
+                   Padding="5"
+                   FontSize="20"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center"
+                   TextColor="DeepSkyBlue"
+                   FontAttributes="Bold"/>
+
+            <!-- Cheque -->
+            <ImageButton Grid.Column="1"
+                 Source="chequeentry.png"
+                 HeightRequest="40"
+                 WidthRequest="40"
+                 BackgroundColor="Transparent"
+                 HorizontalOptions="Center"
+                 Command="{Binding AllChequeEntryCommand}" />
+
+            <!-- Order Entry -->
+            <ImageButton Grid.Column="2"
+                 Source="orderentry.png"
+                 HeightRequest="40"
+                 WidthRequest="40"
+                 BackgroundColor="Transparent"
+                 HorizontalOptions="Center"
+                 Command="{Binding AllOrderEntryCommand}" />
+
+        </Grid>
+        
+        <!-- Scrollable List -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding TodayBeatList}"
+                        SelectionMode="None" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems Mode="Reveal">
+
+                                <SwipeItem Text="Sales Order"
+                                           BackgroundColor="#2E7D32"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SalesOrderCommand}"
+                                           CommandParameter="{Binding .}" />
+
+                                <SwipeItem Text="Cheque Entry"
+                                           BackgroundColor="#1565C0"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ChequeEntryCommand}"
+                                           CommandParameter="{Binding .}" />
+
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Frame CornerRadius="16"
+                               Padding="14"
+                               Margin="0,8"
+                               HasShadow="True" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}">
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Grid ColumnDefinitions="Auto,10,*,Auto" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}">
+
+                                    <!-- Common Code -->
+                                    <Label Text="{Binding PartyCd}" FontAttributes="Bold" Grid.Column="0"/>
+
+                                    <!-- Party Name -->
+                                    <Label Text="{Binding PartyName}" FontAttributes="Bold" Grid.Column="2" LineBreakMode="WordWrap"/>
+
+                                    <!-- Location -->
+                                    <Label Text="{Binding Location}"
+                                           FontAttributes="Bold"
+                                           Grid.Column="3"
+                                           HorizontalTextAlignment="End"/>
+
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,*" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}">
+                                    <Label Text="{Binding Latitude}"/>
+
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Longitude}"
+                                           HorizontalTextAlignment="Center"/>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,*" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}">
+                                    <Label Text="{Binding Outstanding, StringFormat='₹ {0:N0}'}"
+                                           
+                                           TextColor="Red"
+                                           FontAttributes="Bold"/>
+
+                                    <Label Grid.Column="1"
+                                           Text="₹9999"
+                                           HorizontalTextAlignment="End"
+                                           TextColor="Red"
+                                           FontAttributes="Bold"/>
+                                </Grid>
+
+                            </VerticalStackLayout>
+
+                        </Frame>
+
+                    </SwipeView>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,333 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:SalesSmartApp.Converters"
+    x:Class="SalesSmartApp.Pages.Delivery.MainDelivery"
+    Title="Delivery Schedule">
+
+    <ContentPage.Resources>
+        <converters:DtConvert x:Key="DtConvert" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="6" Spacing="4">
+
+                <!-- ================= CHALLAN HEADER ================= -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                    <!-- Challan Date -->
+                    <VerticalStackLayout Spacing="3"
+                                         HorizontalOptions="Start">
+                        <Label Text="{Binding SelectedChallanDate, StringFormat='{0:dd-MM-yyyy}'}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               />
+                        <BoxView HeightRequest="1"
+                                 WidthRequest="90"
+                                 BackgroundColor="Violet"/>
+                    </VerticalStackLayout>
+
+                    <!-- Challan No -->
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="3"
+                                         HorizontalOptions="End">
+                        <Label Text="{Binding SelectedChallanNo}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               
+                               HorizontalTextAlignment="End"/>
+                        <BoxView HeightRequest="1"
+                                 WidthRequest="120"
+                                 BackgroundColor="Violet"
+                                 HorizontalOptions="End"/>
+                    </VerticalStackLayout>
+
+                </Grid>
+
+                <!-- ================= CHALLAN CARDS ================= -->
+                <CollectionView ItemsSource="{Binding DisplayChallans}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <!--<Frame Padding="20"
+                                   Margin="0,6"
+                                   CornerRadius="12"
+                                   BackgroundColor="#ffffff"
+                                   HasShadow="True">-->
+
+                                <!--<Grid ColumnDefinitions="Auto,*"
+                                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                      ColumnSpacing="10">
+
+                                    <Label Text="Distr" FontAttributes="Bold"/>
+                                    <Label Grid.Column="1" Text="{Binding Distr}" HorizontalTextAlignment="End"/>
+
+                                    <Label Grid.Row="1" Text="TotPtys" FontAttributes="Bold"/>
+                                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding TotPtys}" HorizontalTextAlignment="End"/>
+
+                                    <Label Grid.Row="2" Text="TotTps" FontAttributes="Bold"/>
+                                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding TotTps}" HorizontalTextAlignment="End"/>
+
+                                    <Label Grid.Row="3" Text="TotInvs" FontAttributes="Bold"/>
+                                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding TotInvs}" HorizontalTextAlignment="End"/>
+
+                                    <Label Grid.Row="4" Text="ChlnStart" FontAttributes="Bold"/>
+                                    <Label Grid.Row="4" Grid.Column="1" Text="{Binding ChlnStart}" HorizontalTextAlignment="End"/>
+
+                                    <Label Grid.Row="5" Text="ChlnEnd" FontAttributes="Bold"/>
+                                    <Label Grid.Row="5" Grid.Column="1" Text="{Binding ChlnEnd}" HorizontalTextAlignment="End"/>
+                                    --><!-- TOTAL PRODUCT --><!--
+                                    <Label Grid.Row="6" Text="Total Product" FontAttributes="Bold"/>
+
+                                    <Label Grid.Row="6" Grid.Column="1"
+                                        HorizontalTextAlignment="End"
+                                        FontAttributes="Bold">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                      Path=BindingContext.totbotls}" />
+                                                <Span Text=" | " TextColor="#9E9E9E"/>
+                                                <Span Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                      Path=BindingContext.totCases}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    --><!-- TOTAL TP --><!--
+                                    <Label Grid.Row="7" Text="Total TP" FontAttributes="Bold"/>
+
+                                    <Label Grid.Row="7" Grid.Column="1"
+                                        HorizontalTextAlignment="End"
+                                        FontAttributes="Bold">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                      Path=BindingContext.sTotTps}" />
+                                                <Span Text=" | " TextColor="#9E9E9E"/>
+                                                <Span Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                      Path=BindingContext.eTotTps}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                </Grid>-->
+                            <!--</Frame>-->
+
+
+
+
+
+                            <Frame Padding="10" Margin="0,3" CornerRadius="12" BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}" HasShadow="True">
+
+                                <Grid RowDefinitions="Auto,2,Auto,2,Auto,2,Auto,2,Auto,2,Auto" ColumnDefinitions="*,*,*,*" ColumnSpacing="0" RowSpacing="0">
+
+                                    <!-- ================= ROW 0 : DISTRIBUTION HEADER ================= -->
+                                    <Label Text="Distr" Grid.Row="0" Grid.Column="0" FontAttributes="Bold"/>
+                                    <Label Text="TotPtys" Grid.Row="0" Grid.Column="1" FontAttributes="Bold"/>
+                                    <Label Text="TotTps" Grid.Row="0" Grid.Column="2" FontAttributes="Bold"/>
+                                    <Label Text="TotInvs" Grid.Row="0" Grid.Column="3" FontAttributes="Bold"/>
+
+                                    <!-- LINE -->
+                                    <BoxView Grid.Row="1" Grid.ColumnSpan="4" HeightRequest="1" BackgroundColor="LightGray"/>
+
+                                    <!-- ROW 2 : DISTRIBUTION VALUES -->
+                                    <Label Text="{Binding Distr}" Grid.Row="2" Grid.Column="0"/>
+                                    <Label Text="{Binding TotPtys}" Grid.Row="2" Grid.Column="1"/>
+                                    <Label Text="{Binding TotTps}" Grid.Row="2" Grid.Column="2"/>
+                                    <Label Text="{Binding TotInvs}" Grid.Row="2" Grid.Column="3"/>
+
+                                    <!-- ================= ROW 4 : TOTAL PRODUCT HEADER ================= -->
+                                    <Label Text="TotBotls" Grid.Row="4" Grid.Column="0" FontAttributes="Bold"/>
+                                    <Label Text="TotCases" Grid.Row="4" Grid.Column="1" FontAttributes="Bold"/>
+                                    <Label Text="StartTp" Grid.Row="4" Grid.Column="2" FontAttributes="Bold"/>
+                                    <Label Text="EndTp" Grid.Row="4" Grid.Column="3" FontAttributes="Bold"/>
+
+                                    <!-- LINE -->
+                                    <BoxView Grid.Row="5" Grid.ColumnSpan="4" HeightRequest="1" BackgroundColor="LightGray"/>
+
+                                    <!-- ROW 6 : TOTAL PRODUCT VALUES -->
+                                    <Label Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.totbotls}" Grid.Row="6" Grid.Column="0"/>
+
+                                    <Label Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.totCases}" Grid.Row="6" Grid.Column="1"/>
+
+                                    <Label Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.eTotTps}" Grid.Row="6" Grid.Column="2"/>
+
+                                    <Label Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.sTotTps}" Grid.Row="6" Grid.Column="3"/>
+
+                                    <!-- ================= ROW 8 : TIME HEADER ================= -->
+                                    <Label Text="StartTime" Grid.Row="8" Grid.Column="0" FontAttributes="Bold"/>
+                                    <Label Text="EndTime" Grid.Row="8" Grid.Column="3" FontAttributes="Bold"/>
+
+                                    <!-- LINE -->
+                                    <BoxView Grid.Row="9" Grid.ColumnSpan="4" HeightRequest="1" BackgroundColor="LightGray"/>
+
+                                    <!-- ROW 10 : TIME VALUES -->
+                                    <Label Text="{Binding ChlnStart, StringFormat='{}{0:HH:mm}'}" Grid.Row="10" Grid.Column="0" HorizontalTextAlignment="Start"/>
+
+                                    <Label Text="{Binding ChlnEnd, StringFormat='{}{0:HH:mm}'}" Grid.Row="10" Grid.Column="3" HorizontalTextAlignment="End"/>
+
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- ================= PRODUCT TABLE ================= -->
+                <Frame Padding="10"
+                       CornerRadius="10"
+                       BorderColor="#DDDDDD">
+
+                    <VerticalStackLayout Spacing="0">
+
+                        <!-- Header -->
+                        <Grid BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}" ColumnDefinitions="*,60,60,40"
+                              Padding="8">
+
+                            <Label Text="Product" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" Text="Case" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                            <Label Grid.Column="2" Text="Bottle" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                            <Label Grid.Column="3" Text="Load" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                        </Grid>
+
+                        <BoxView HeightRequest="1" BackgroundColor="#D3D3D3"/>
+
+                        <!-- Data -->
+                        <CollectionView ItemsSource="{Binding Products}"
+                                        HeightRequest="370"
+                                        SelectionMode="None">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <Grid ColumnDefinitions="*,60,60,40"
+                                              Padding="6">
+
+                                            <Label Text="{Binding ProductName}"/>
+                                            <Label Grid.Column="1" Text="{Binding CaseQty}" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                                            <Label Grid.Column="2" Text="{Binding BottleQty}" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                                            <CheckBox Grid.Column="3"
+                                                      HorizontalOptions="Center"
+                                                      IsChecked="{Binding IsSelected}"/>
+                                        </Grid>
+
+                                        <BoxView HeightRequest="1" BackgroundColor="#EEEEEE"/>
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ================= BOTTOM BAR ================= -->
+        <Frame Grid.Row="1"
+               Padding="12"
+               CornerRadius="14"
+               BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}"
+               HasShadow="False">
+
+            <Grid RowDefinitions="Auto,Auto"
+                  RowSpacing="10">
+
+                <Button Text="Set SrNo. wise PartyChallan"
+                        BackgroundColor="#F0AD4E"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        HeightRequest="35"
+                        Command="{Binding ToggleDivCommand}"/>
+
+                <Button Grid.Row="1"
+                        Text="Start"
+                        BackgroundColor="#28A745"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        HeightRequest="35"
+                        IsEnabled="{Binding IsChallanStartEnabled}"
+                        Command="{Binding StartChallanCommand}"/>
+
+            </Grid>
+        </Frame>
+
+        <!-- ================= POPUP ================= -->
+        <Grid IsVisible="{Binding ShowDiv}"
+              Grid.RowSpan="2"
+              BackgroundColor="#80000000"
+              Padding="20">
+
+            <Frame VerticalOptions="Center"
+                   HorizontalOptions="Center"
+                   WidthRequest="402"
+                   HeightRequest="800"
+                   CornerRadius="14"
+                   BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}"
+                   Padding="16">
+
+
+                <Grid BackgroundColor="{AppThemeBinding Light=#ffffff, Dark=#000000}" RowDefinitions="Auto,Auto,*,Auto">
+
+                    <Label Text="Party List"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Grid Grid.Row="1"
+                          ColumnDefinitions="60,*,*"
+                          BackgroundColor="#EEEEEE"
+                          Padding="8">
+
+                        <Label Text="Sr" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Grid.Column="1" Text="Account Name" FontAttributes="Bold"/>
+                        <Label Grid.Column="2" Text="Location" FontAttributes="Bold"/>
+                    </Grid>
+
+                    <CollectionView Grid.Row="2"
+                                    ItemsSource="{Binding PartyLocations}"
+                                    SelectionMode="None">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="60,*,*" Padding="6">
+                                    <!--<Label Text="{Binding ChlnSr}" FontAttributes="Bold" HorizontalOptions="Center" TextColor="Purple"/>-->
+                                    <Label Text="{Binding ChlnSr}"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center"
+                                           TextColor="Blue">
+
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                                                  Path=BindingContext.SetSerialNumberCommand}"
+            CommandParameter="{Binding .}" />
+                                        </Label.GestureRecognizers>
+
+                                    </Label>
+
+
+                                    <Label Grid.Column="1" Text="{Binding AccountName}"/>
+                                    <Label Grid.Column="2" Text="{Binding Location}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Button Grid.Row="3"
+                            Text="Close"
+                            BackgroundColor="#DC3545"
+                            TextColor="White"
+                            HeightRequest="45"
+                            Command="{Binding ToggleDivCommand}"/>
+
+                </Grid>
+            </Frame>
+        </Grid>
+
+    </Grid>
+</ContentPage>

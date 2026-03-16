@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="SalesSmartApp.Pages.Delivery.CamaraViewPage">
+
+    <Grid>
+
+         <!--Camera Preview 
+        <toolkit:CameraView
+            x:Name="cameraView"
+            CaptureMode="Photo"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill" />
+
+         Invoice Label 
+        <Frame BackgroundColor="#80000000"
+               Padding="10"
+               CornerRadius="8"
+               HorizontalOptions="Center"
+               VerticalOptions="Start"
+               Margin="0,30,0,0">
+
+            <Label x:Name="lblInvoice"
+                   Text="Invoice No"
+                   TextColor="White"
+                   FontSize="18"
+                   FontAttributes="Bold"/>
+        </Frame>
+
+
+    <Button Text="📷"
+                WidthRequest="70"
+                HeightRequest="70"
+                CornerRadius="35"
+                BackgroundColor="White"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                Margin="0,0,0,40"
+                Clicked="OnCaptureClicked"/>-->
+
+    </Grid>
+</ContentView>

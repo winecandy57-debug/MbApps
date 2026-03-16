@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SalesSmartApp.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- ================= COLORS ================= -->
+
+            <Color x:Key="PageLight">#F9FAFB</Color>
+            <Color x:Key="PageDark">#121212</Color>
+
+            <Color x:Key="CardLight">#FFFFFF</Color>
+            <Color x:Key="CardDark">#1E1E1E</Color>
+
+            <Color x:Key="TextLight">#1F2937</Color>
+            <Color x:Key="TextDark">#FFFFFF</Color>
+
+            <Color x:Key="BorderLight">#E5E7EB</Color>
+            <Color x:Key="BorderDark">#2C2C2C</Color>
+
+            <Color x:Key="DividerLight">#E5E7EB</Color>
+            <Color x:Key="DividerDark">#444444</Color>
+
+            <!-- ================= PAGE ================= -->
+
+            <Style TargetType="ContentPage">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource PageLight},
+                                                 Dark={StaticResource PageDark}}" />
+            </Style>
+
+            <!-- ================= LABEL ================= -->
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light={StaticResource TextLight},
+                                                 Dark={StaticResource TextDark}}" />
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <!-- ================= BUTTON ================= -->
+
+            <Style TargetType="Button">
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="Padding" Value="10"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light=#2563EB, Dark=#3B82F6}" />
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light=White, Dark=White}" />
+            </Style>
+
+            <!-- ================= FRAME ================= -->
+
+            <Style TargetType="Frame">
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="Padding" Value="10"/>
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource CardLight},
+                                                 Dark={StaticResource CardDark}}" />
+                <Setter Property="BorderColor"
+                        Value="{AppThemeBinding Light={StaticResource BorderLight},
+                                                 Dark={StaticResource BorderDark}}" />
+                <Setter Property="HasShadow" Value="True"/>
+            </Style>
+
+            <!-- ================= GRID ================= -->
+
+            <Style TargetType="Grid">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource PageLight},
+                                                 Dark={StaticResource PageDark}}" />
+            </Style>
+
+            <!-- ================= STACKLAYOUT ================= -->
+
+            <Style TargetType="StackLayout">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource PageLight},
+                                                 Dark={StaticResource PageDark}}" />
+            </Style>
+
+            <Style TargetType="VerticalStackLayout">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource PageLight},
+                                                 Dark={StaticResource PageDark}}" />
+            </Style>
+
+            <Style TargetType="HorizontalStackLayout">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource PageLight},
+                                                 Dark={StaticResource PageDark}}" />
+            </Style>
+
+            <!-- ================= ENTRY ================= -->
+
+            <Style TargetType="Entry">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light=White, Dark=#1E1E1E}" />
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light=Black, Dark=White}" />
+                <Setter Property="PlaceholderColor"
+                        Value="{AppThemeBinding Light=Gray, Dark=LightGray}" />
+            </Style>
+
+            <!-- ================= EDITOR ================= -->
+
+            <Style TargetType="Editor">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light=White, Dark=#1E1E1E}" />
+                <Setter Property="TextColor"
+                        Value="{AppThemeBinding Light=Black, Dark=White}" />
+            </Style>
+
+            <!-- ================= BOXVIEW (DIVIDER) ================= -->
+
+            <Style TargetType="BoxView">
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource DividerLight},
+                                                 Dark={StaticResource DividerDark}}" />
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+
+</Application>

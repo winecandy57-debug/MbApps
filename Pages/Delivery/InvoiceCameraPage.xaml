@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:camera="clr-namespace:Camera.MAUI;assembly=Camera.MAUI"
+    x:Class="SalesSmartApp.Pages.Delivery.InvoiceCameraPage"
+    BackgroundColor="Black"
+    Shell.NavBarIsVisible="False">
+
+    <Grid>
+
+        <!-- Camera Preview -->
+        <camera:CameraView x:Name="MyCamera"
+                           HorizontalOptions="Fill"
+                           VerticalOptions="Fill" />
+
+        <!-- Invoice Highlight Overlay -->
+        <StackLayout VerticalOptions="Start"
+                     Padding="15"
+                     BackgroundColor="#80000000">
+
+            <Label x:Name="LblInvoice"
+                   FontSize="20"
+                   TextColor="White"/>
+        </StackLayout>
+
+        <!-- Capture Button -->
+        <Button Text="📷 Capture"
+                Clicked="OnCaptureClicked"
+                BackgroundColor="White"
+                TextColor="Black"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                Margin="0,0,0,40"
+                WidthRequest="220"
+                CornerRadius="30"/>
+
+    </Grid>
+</ContentPage>

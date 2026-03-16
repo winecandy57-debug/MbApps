@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SalesSmartApp.Pages.Loader.Loaderspinning"
+    Title="Loader Example">
+
+    <Grid>
+
+        <!-- MAIN CONTENT -->
+        <VerticalStackLayout
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Spacing="20">
+
+            <Button Text="Submit"
+                    Command="{Binding SubmitCommand}"
+                    IsEnabled="{Binding IsNotBusy}" />
+        </VerticalStackLayout>
+
+        <!-- LOADER OVERLAY -->
+        <Grid IsVisible="{Binding IsBusy}"
+              BackgroundColor="#60000000">
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="White"
+                WidthRequest="50"
+                HeightRequest="50"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+        </Grid>
+
+    </Grid>
+</ContentPage>

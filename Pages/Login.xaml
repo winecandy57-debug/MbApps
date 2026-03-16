@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SalesSmartApp.Pages.Login"
+             Title="Login"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout 
+            Padding="{OnIdiom Phone=20, Tablet=40, Desktop=60}"
+            Spacing="20"
+            HorizontalOptions="Center"
+            VerticalOptions="CenterAndExpand">
+
+            <Frame 
+                BackgroundColor="White"
+                CornerRadius="20"
+                Padding="{OnIdiom Phone=25, Tablet=40, Desktop=50}"
+                WidthRequest="{OnIdiom Phone=340, Tablet=440, Desktop=500}"
+                MaximumWidthRequest="600"
+                HasShadow="True"
+                BorderColor="{OnIdiom Phone=Transparent, Desktop=LightGray}">
+
+                <VerticalStackLayout Spacing="18">
+
+                    <!-- Title -->
+                    <Label 
+                        Text="Login"
+                        FontSize="{OnIdiom Phone=28, Tablet=32, Desktop=36}"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        TextColor="#007BFF" />
+
+                    <!-- Username -->
+                    <Label Text="Username" FontAttributes="Bold" />
+                    <Entry 
+                        Placeholder="Enter Username"
+                        Keyboard="Email"
+                        Text="{Binding Username}"
+                        ReturnType="Next"
+                        Unfocused="OnUsernameUnfocused" />
+
+                    <!-- Password -->
+                    <Label Text="Password" FontAttributes="Bold" />
+                    <Entry 
+                        Placeholder="Enter Password"
+                        IsPassword="True"
+                        Text="{Binding Password}"
+                        ReturnType="Done" />
+
+                    <!-- UserId + Role in Grid (same structure) -->
+                    <Grid HorizontalOptions="Fill"
+                          VerticalOptions="Center"
+                          ColumnSpacing="0"
+                          Padding="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0"
+                               Text="{Binding UserId, StringFormat='UserId: {0}'}"
+                               HorizontalOptions="Start"
+                               FontSize="13"
+                               TextColor="Gray" />
+
+                        <Label Grid.Column="1"
+                               Text="{Binding Role, StringFormat='Role: {0}'}"
+                               HorizontalOptions="End"
+                               FontSize="13"
+                               TextColor="Gray" />
+                    </Grid>
+
+                    <!-- Sign In Button -->
+                    <Button 
+                        Text="Sign In"
+                        BackgroundColor="#007BFF"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="52"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Clicked="OnLoginClicked" />
+
+                    <!-- Register link (same structure) -->
+                    <HorizontalStackLayout HorizontalOptions="End">
+                        <Label Text="Register"
+                               TextColor="#007BFF"
+                               FontAttributes="Bold">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnRegisterTapped" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
